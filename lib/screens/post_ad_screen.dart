@@ -19,7 +19,15 @@ class _PostAdScreenState extends ConsumerState<PostAdScreen> {
   final _titleController = TextEditingController();
   final _descController = TextEditingController();
   final _priceController = TextEditingController();
-  final _phoneController = TextEditingController(text: '+255777000111');
+  late final TextEditingController _phoneController;
+
+  @override
+  void initState() {
+    super.initState();
+    _phoneController = TextEditingController(
+      text: ref.read(authProvider)?.phoneNumber ?? '',
+    );
+  }
 
   Currency _currency = Currency.tzs;
   ListingCategory _category = ListingCategory.electronics;

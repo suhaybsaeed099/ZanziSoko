@@ -38,44 +38,47 @@ class ZanziSokoApp extends ConsumerWidget {
       ],
       theme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF5F8FA),
+        scaffoldBackgroundColor: const Color(0xFFEEF2F6),
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF00A3DD),
           primary: const Color(0xFF00A3DD),
           secondary: const Color(0xFF1EB53A),
           tertiary: const Color(0xFFFCD116),
           onSurface: const Color(0xFF111827),
-          surface: const Color(0xFFF5F8FA),
+          surface: const Color(0xFFF7F9FC),
           brightness: Brightness.light,
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF111827),
-          foregroundColor: Colors.white,
+          backgroundColor: Color(0xFFEEF2F6),
+          foregroundColor: Color(0xFF111827),
           elevation: 0,
+          scrolledUnderElevation: 0,
           centerTitle: false,
         ),
         cardTheme: CardThemeData(
-          color: Colors.white,
-          elevation: 2,
-          shadowColor: const Color(0xFF00A3DD).withValues(alpha: 0.14),
+          color: const Color(0xFFFDFEFE),
+          elevation: 6,
+          shadowColor: const Color(0xFF00A3DD).withValues(alpha: 0.16),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: Colors.grey.shade200),
+            borderRadius: BorderRadius.circular(22),
           ),
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: Colors.white,
+          fillColor: const Color(0xFFFDFEFE),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderRadius: BorderRadius.circular(18),
+            borderSide: BorderSide.none,
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderRadius: BorderRadius.circular(18),
+            borderSide: BorderSide(
+              color: Colors.white.withValues(alpha: 0.9),
+              width: 1.5,
+            ),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(18),
             borderSide: const BorderSide(color: Color(0xFF00A3DD), width: 2),
           ),
         ),
@@ -83,40 +86,56 @@ class ZanziSokoApp extends ConsumerWidget {
           style: FilledButton.styleFrom(
             backgroundColor: const Color(0xFF1EB53A),
             foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
+            elevation: 6,
+            shadowColor: const Color(0xFF1EB53A).withValues(alpha: 0.4),
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 28),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(28),
+            ),
+            textStyle: const TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 15,
+              letterSpacing: 0.4,
             ),
           ),
         ),
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
+            backgroundColor: const Color(0xFFFDFEFE),
             foregroundColor: const Color(0xFF00A3DD),
-            side: const BorderSide(color: Color(0xFF00A3DD), width: 1.5),
-            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
+            side: const BorderSide(color: Color(0xFF00A3DD), width: 1.6),
+            elevation: 3,
+            shadowColor: const Color(0xFF00A3DD).withValues(alpha: 0.15),
+            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 24),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(28),
+            ),
+            textStyle: const TextStyle(
+              fontWeight: FontWeight.w600,
+              fontSize: 15,
             ),
           ),
         ),
         navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: const Color(0xFF111827),
-          indicatorColor: const Color(0xFF00A3DD).withValues(alpha: 0.25),
+          backgroundColor: const Color(0xFFFDFEFE),
+          elevation: 8,
+          shadowColor: const Color(0xFF111827).withValues(alpha: 0.12),
+          indicatorColor: const Color(0xFF00A3DD).withValues(alpha: 0.16),
           iconTheme: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.selected)) {
-              return const IconThemeData(color: Color(0xFFFCD116));
+              return const IconThemeData(color: Color(0xFF00A3DD), size: 26);
             }
-            return const IconThemeData(color: Colors.white70);
+            return IconThemeData(color: Colors.grey.shade500, size: 24);
           }),
           labelTextStyle: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.selected)) {
               return const TextStyle(
-                color: Color(0xFFFCD116),
-                fontWeight: FontWeight.w600,
+                color: Color(0xFF111827),
+                fontWeight: FontWeight.bold,
                 fontSize: 12,
               );
             }
-            return const TextStyle(color: Colors.white70, fontSize: 12);
+            return TextStyle(color: Colors.grey.shade600, fontSize: 12);
           }),
         ),
       ),
